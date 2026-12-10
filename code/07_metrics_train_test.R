@@ -118,7 +118,7 @@ cox_model <- coxph(cox_formula, data = train_data, x = TRUE, y = TRUE, model = T
 # RSF & BlackBoost (same covariates)
 # ---------------------------
 rsf_model <- randomForestSRC::rfsrc(cox_formula, data = train_data,
-                                    ntree = 500, importance = "none", na.action = "na.impute")
+                                    ntree = 1000, importance = "none", na.action = "na.impute")
 
 bb_model  <- mboost::blackboost(cox_formula, data = train_data, family = mboost::CoxPH())
 set.seed(123)
