@@ -70,16 +70,22 @@ All scripts are located in the `code/` directory and are intended to be run sequ
 
 ### Model Evaluation
 
-- `06_main_model_evaluation.R`  
-  Comprehensive evaluation pipeline including model fitting, performance estimation, and exploratory fairness calculations.  
-  This script is retained for methodological completeness.
+**`06_main_model_evaluation.R`**  
+Fits the CoxPH, random survival forest (RSF), and BlackBoost models
+and evaluates their performance on the training and test sets.
+The RSF uses 1,000 trees.
 
-- `07_metrics_train_test.R`  
-  Primary performance evaluation used in the manuscript.  
-  Computes:
-  - C-index  
-  - Integrated Brier Score (IBS)  
-  - Integrated AUC (iAUC)  
+- C-index
+- Integrated Brier Score (IBS)
+- Integrated time-dependent AUC (iAUC)
+
+Overall performance results are saved in `Table_OS_Performance.xlsx`.
+The `Overall_tauInf` worksheet contains the results reported in
+Supplementary Table S4.
+
+**`07_metrics_train_test.R`**  
+Runs an optional standalone analysis of overall training and test
+performance across multiple follow-up horizons.
 
 ### Fairness Analysis
 
@@ -264,9 +270,11 @@ Run scripts sequentially:
 3. `03_km_subgroup_plots.R`  
 4. `04_cox_tables_full_and_train.R`  
 5. `05_data_split.R`  
-6. `07_metrics_train_test.R`  
-7. `08_fairness_keya.R`  
-8. `09_intersectional_performance.R`  
+6. `06_main_model_evaluation.R`
+7. `08_fairness_keya.R`
+8. `09_intersectional_performance.R`
+
+Run the calibration and visualization scripts after generating their required inputs. The standalone performance analysis in `07_metrics_train_test.R` can be run separately. 
 
 ---
 
@@ -287,15 +295,6 @@ The analytic dataset used in this study was derived from the original SEER extra
 - Fixed random seeds are used  
 - Scripts are modular  
 
----
-
-## Notes
-
-Primary results are based on:
-
-- `07_metrics_train_test.R`  
-- `08_fairness_keya.R`  
-- `09_intersectional_performance.R`  
 
 ---
 
