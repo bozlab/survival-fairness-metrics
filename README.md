@@ -41,7 +41,7 @@ The analysis includes:
 
 ## Repository Structure
 
-All scripts are located in the `code/` directory and are intended to be run sequentially.
+All scripts are located in the `code/` directory. See [How to Run the Code](#how-to-run-the-code) for the analysis order.
 
 ### Data Preparation and Descriptive Analysis
 
