@@ -90,11 +90,14 @@ performance across multiple follow-up horizons.
 ### Fairness Analysis
 
 - `08_fairness_keya.R`  
-  Implements fairness metrics based on the framework proposed by Keya et al., including:
-  - Individual fairness (Fi)  
-  - Group fairness (Fg)  
-  - Concordance imparity (CI%)  
-  - Intersectional fairness  
+  Implements fairness metrics adapted from Keya et al. using predicted
+  12-month mortality probabilities:
+  - Individual fairness (Fi)
+  - Group fairness (Fg)
+  - Intersectional fairness (F∩)
+
+  Concordance imparity (CI%) is calculated separately in
+  `06_main_model_evaluation.R`.
 
 ### Advanced Analyses
 
@@ -125,6 +128,10 @@ performance across multiple follow-up horizons.
 
 - `16_patient_selection_flowchart.R`  
   Generates the cohort selection flowchart.
+
+ - `17_intersectional_fairness_plot.R`  
+  Generates plots of intersectional fairness across two-way
+  combinations of sociodemographic attributes.
 
 ---
 
@@ -256,8 +263,10 @@ Model performance and fairness were evaluated using complementary metrics.
 
 ### Evaluation Strategy
 
-- Metrics were computed on both training and test datasets  
-- Performance and fairness were assessed across demographic and clinical subgroups  
+- Overall model performance was evaluated on both training and test datasets.
+- Subgroup performance and fairness were assessed on the test dataset.
+- Individual, group, and intersectional fairness were evaluated using predicted 12-month mortality probabilities.
+- Fairness estimates were obtained using 1,000 bootstrap resamples. 
 
 ---
 
